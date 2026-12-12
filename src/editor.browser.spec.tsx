@@ -172,14 +172,18 @@ type PlainEditor = ReturnType<typeof createPlainEditor>;
 const PlainEditor = ({
   initialText,
   style,
+  setup,
 }: {
   initialText: string;
   style?: CSSProperties;
+  setup?: (editor: PlainEditor) => void;
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [text, setText] = useState(initialText);
   useEffect(() => {
-    return createPlainEditor({ text, onChange: setText }).input(ref.current!);
+    const editor = createPlainEditor({ text, onChange: setText });
+    setup?.(editor);
+    return editor.input(ref.current!);
   }, []);
   return (
     <div ref={ref} style={style}>
@@ -1635,6 +1639,95 @@ function Example() {`;
         await press("Enter");
         expect(getState(editable)).toBe("$|");
       });
+    });
+  });
+
+  // selectionchange is dispatched in a later task, so everything here stays in one task after the selection moved
+  describe("selection moved right before the event", () => {
+    const pressBackspace = (editable: HTMLElement) => {
+      editable.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Backspace",
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    };
+
+    it("keyboard hook reads the selection in the DOM", async () => {
+      const seen: (readonly [number, number])[] = [];
+      const editable = await getEditable(
+        render(
+          <PlainEditor
+            initialText={"Hello\nworld"}
+            setup={(editor) => {
+              editor.hook("keyboard", () => {
+                seen.push(editor.selection);
+                return true;
+              });
+            }}
+          />,
+        ),
+      );
+
+      editable.focus();
+      await settle();
+      expect(getState(editable)).toBe("|Hello\nworld");
+
+      document.getSelection()!.selectAllChildren(editable);
+      pressBackspace(editable);
+      expect(seen).toEqual([[0, 11]]);
+    });
+
+    it("keyboard hook reads the selection set through the editor", async () => {
+      const seen: (readonly [number, number])[] = [];
+      let editor!: PlainEditor;
+      const editable = await getEditable(
+        render(
+          <PlainEditor
+            initialText={"Hello\nworld"}
+            setup={(e) => {
+              editor = e;
+              e.hook("keyboard", () => {
+                seen.push(e.selection);
+                return true;
+              });
+            }}
+          />,
+        ),
+      );
+
+      editable.focus();
+      await settle();
+
+      // Written to the DOM later, the DOM still has the caret at the origin
+      editor.selection = [2, 8];
+      await microtask();
+      pressBackspace(editable);
+      expect(seen).toEqual([[2, 8]]);
+      expect(getState(editable)).toBe("He^llo\nwo|rld");
+    });
+
+    it("paste replaces the selection in the DOM", async () => {
+      const editable = await getEditable(
+        render(<PlainEditor initialText={"Hello\nworld"} />),
+      );
+
+      editable.focus();
+      await settle();
+
+      document.getSelection()!.selectAllChildren(editable);
+      const clipboardData = new DataTransfer();
+      clipboardData.setData("text/plain", "Pasted");
+      editable.dispatchEvent(
+        new ClipboardEvent("paste", {
+          clipboardData,
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+      await settle();
+      expect(getState(editable)).toBe("Pasted|");
     });
   });
 

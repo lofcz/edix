@@ -670,6 +670,7 @@ export const createEditor = <
       const cancelSyncDomSelection = () => {
         if (syncDomSelectionTimer != null) {
           clearTimeout(syncDomSelectionTimer);
+          syncDomSelectionTimer = null;
         }
       };
 
@@ -735,6 +736,18 @@ export const createEditor = <
         );
       };
 
+      // selectionchange is dispatched asynchronously, so right after the selection moved (e.g. mod+a) the editor may still have the previous one.
+      // Events that act on the selection without a preceding beforeinput have to catch up first.
+      const catchUpSelection = () => {
+        if (syncDomSelectionTimer != null) {
+          // A selection set through the editor is newer than the DOM one until it is written to the DOM.
+          cancelSyncDomSelection();
+          syncDomSelection();
+        } else if (hasFocus && !isDragging) {
+          syncSelection();
+        }
+      };
+
       const flushInput = () => {
         const queue = observer._flush();
 
@@ -765,6 +778,8 @@ export const createEditor = <
       // https://bugs.webkit.org/show_bug.cgi?id=165004
       const onKeyDown = (e: KeyboardEvent) => {
         if (isComposing) return;
+
+        catchUpSelection();
 
         for (const handler of getHook("keyboard")) {
           if (handler(e)) {
@@ -905,6 +920,9 @@ export const createEditor = <
       };
       const onPaste = (e: ClipboardEvent) => {
         e.preventDefault();
+        if (!isComposing) {
+          catchUpSelection();
+        }
         const pasted = paste(e.clipboardData!);
         if (pasted) {
           const range = toRange(selection);
