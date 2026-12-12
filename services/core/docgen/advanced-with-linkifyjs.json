@@ -1,0 +1,332 @@
+{
+  "components": {
+    "advanced-with-linkifyjs": {
+      "id": "advanced-with-linkifyjs",
+      "path": "./stories/advanced/With Linkifyjs.stories.tsx",
+      "name": "createPlainEditor",
+      "description": "A function to initialize editor with plaintext.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "createPlainEditor",
+        "exportName": "createPlainEditor",
+        "filePath": "src/index.ts",
+        "props": {
+          "text": {
+            "name": "text",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Initial document text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlainEditorOptions",
+              "fileName": "src/presets/plain.ts"
+            },
+            "declarations": [
+              {
+                "name": "PlainEditorOptions",
+                "fileName": "src/presets/plain.ts"
+              }
+            ]
+          },
+          "singleline": {
+            "name": "singleline",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "TODO",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlainEditorOptions",
+              "fileName": "src/presets/plain.ts"
+            },
+            "declarations": [
+              {
+                "name": "PlainEditorOptions",
+                "fileName": "src/presets/plain.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(text: string, dirtyRange: DirtyRange) => void"
+            },
+            "description": "Callback invoked when document changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlainEditorOptions",
+              "fileName": "src/presets/plain.ts"
+            },
+            "declarations": [
+              {
+                "name": "PlainEditorOptions",
+                "fileName": "src/presets/plain.ts"
+              }
+            ]
+          },
+          "readonly": {
+            "name": "readonly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The state editable or not.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EditorOptions",
+              "fileName": "src/editor.ts"
+            },
+            "declarations": [
+              {
+                "name": "EditorOptions",
+                "fileName": "src/editor.ts"
+              }
+            ]
+          },
+          "isBlock": {
+            "name": "isBlock",
+            "required": false,
+            "type": {
+              "name": "(node: HTMLElement) => boolean"
+            },
+            "description": "TODO",
+            "defaultValue": null,
+            "parent": {
+              "name": "EditorOptions",
+              "fileName": "src/editor.ts"
+            },
+            "declarations": [
+              {
+                "name": "EditorOptions",
+                "fileName": "src/editor.ts"
+              }
+            ]
+          },
+          "autoScroll": {
+            "name": "autoScroll",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keep the caret visible inside the mounted element after document\r\nchanges, behaving like a native `<textarea>`:\r\n\r\n- If the caret is already visible (e.g. typing in the middle of a\r\n  long doc), nothing scrolls.\r\n- If the caret falls below the viewport, the element scrolls down\r\n  just enough to reveal it.\r\n- If the caret falls above the viewport, the element scrolls up\r\n  just enough to reveal it.\r\n\r\nScroll work is coalesced via `requestAnimationFrame` and only reads\r\nthe caret's bounding rect, never `scrollHeight`, so it does not\r\nforce a full overflow-layout pass on each input.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "EditorOptions",
+              "fileName": "src/editor.ts"
+            },
+            "declarations": [
+              {
+                "name": "EditorOptions",
+                "fileName": "src/editor.ts"
+              }
+            ]
+          },
+          "revertForeignMutations": {
+            "name": "revertForeignMutations",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Revert DOM mutations that are not from IME composition and not inside\r\n{@link Editor.domUpdate}.\r\n\r\nUse with **imperative** view sync (host patches the contenteditable from\r\n`change`). Declarative React/Vue hosts that re-render from state should\r\nleave this `false` — their paint looks like a foreign mutation and would\r\nbe undone.\r\n\r\nWhen enabled, wrap every host-driven DOM write in {@link Editor.domUpdate}\r\nso the paint is accepted. This defends against page translators,\r\nGrammarly-like extensions, and similar tools that rewrite the editable\r\ntree and desync it from the document model.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "EditorOptions",
+              "fileName": "src/editor.ts"
+            },
+            "declarations": [
+              {
+                "name": "EditorOptions",
+                "fileName": "src/editor.ts"
+              }
+            ]
+          },
+          "onWarn": {
+            "name": "onWarn",
+            "required": false,
+            "type": {
+              "name": "(message: string) => void"
+            },
+            "description": "Callback invoked when errors happen.",
+            "defaultValue": {
+              "value": "console.warn"
+            },
+            "parent": {
+              "name": "EditorOptions",
+              "fileName": "src/editor.ts"
+            },
+            "declarations": [
+              {
+                "name": "EditorOptions",
+                "fileName": "src/editor.ts"
+              }
+            ]
+          },
+          "onError": {
+            "name": "onError",
+            "required": false,
+            "type": {
+              "name": "(message: string) => never"
+            },
+            "description": "Callback invoked when errors happen.",
+            "defaultValue": {
+              "value": "`throw new Error(message)`"
+            },
+            "parent": {
+              "name": "EditorOptions",
+              "fileName": "src/editor.ts"
+            },
+            "declarations": [
+              {
+                "name": "EditorOptions",
+                "fileName": "src/editor.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "text": {
+          "name": "text",
+          "description": "Initial document text.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "singleline": {
+          "name": "singleline",
+          "description": "TODO",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback invoked when document changes.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(text: string, dirtyRange: DirtyRange) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(text: string, dirtyRange: DirtyRange) => void"
+            }
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "The state editable or not.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isBlock": {
+          "name": "isBlock",
+          "description": "TODO",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(node: HTMLElement) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(node: HTMLElement) => boolean"
+            }
+          }
+        },
+        "autoScroll": {
+          "name": "autoScroll",
+          "description": "Keep the caret visible inside the mounted element after document\r\nchanges, behaving like a native `<textarea>`:\r\n\r\n- If the caret is already visible (e.g. typing in the middle of a\r\n  long doc), nothing scrolls.\r\n- If the caret falls below the viewport, the element scrolls down\r\n  just enough to reveal it.\r\n- If the caret falls above the viewport, the element scrolls up\r\n  just enough to reveal it.\r\n\r\nScroll work is coalesced via `requestAnimationFrame` and only reads\r\nthe caret's bounding rect, never `scrollHeight`, so it does not\r\nforce a full overflow-layout pass on each input.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "revertForeignMutations": {
+          "name": "revertForeignMutations",
+          "description": "Revert DOM mutations that are not from IME composition and not inside\n{@link Editor.domUpdate}.\n\nUse with **imperative** view sync (host patches the contenteditable from\n`change`). Declarative React/Vue hosts that re-render from state should\nleave this `false` — their paint looks like a foreign mutation and would\nbe undone.\n\nWhen enabled, wrap every host-driven DOM write in {@link Editor.domUpdate}\nso the paint is accepted. This defends against page translators,\nGrammarly-like extensions, and similar tools that rewrite the editable\ntree and desync it from the document model.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onWarn": {
+          "name": "onWarn",
+          "description": "Callback invoked when errors happen.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(message: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(message: string) => void"
+            },
+            "defaultValue": {
+              "summary": "console.warn"
+            }
+          }
+        },
+        "onError": {
+          "name": "onError",
+          "description": "Callback invoked when errors happen.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(message: string) => never"
+          },
+          "table": {
+            "type": {
+              "summary": "(message: string) => never"
+            },
+            "defaultValue": {
+              "summary": "`throw new Error(message)`"
+            }
+          }
+        }
+      }
+    }
+  }
+}
