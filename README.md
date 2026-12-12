@@ -221,16 +221,19 @@ export const App = () => {
 
 ### Other examples
 
-- React ([Demo](https://lofcz.github.io/edix/react), [Source](./examples/react))
-- Vue ([Demo](https://lofcz.github.io/edix/vue), [Source](./examples/vue))
-- Svelte ([Demo](https://lofcz.github.io/edix/svelte), [Source](./examples/svelte))
-- Solid ([Demo](https://lofcz.github.io/edix/solid), [Source](./examples/solid))
-- Angular ([Demo](https://lofcz.github.io/edix/angular), [Source](./examples/angular))
-- Preact ([Demo](https://lofcz.github.io/edix/preact), [Source](./examples/preact))
-- Alpine ([Demo](https://lofcz.github.io/edix/alpine), [Source](./examples/alpine))
-- Marko ([Demo](https://lofcz.github.io/edix/marko), [Source](./examples/marko))
-- Octane ([Demo](https://lofcz.github.io/edix/octane), [Source](./examples/octane))
+- [React](https://react.dev) ([Demo](https://lofcz.github.io/edix/react), [Source](./examples/react))
+- [Vue](https://vuejs.org) ([Demo](https://lofcz.github.io/edix/vue), [Source](./examples/vue))
+- [Svelte](https://svelte.dev) ([Demo](https://lofcz.github.io/edix/svelte), [Source](./examples/svelte))
+- [Solid](https://solidjs.com) ([Demo](https://lofcz.github.io/edix/solid), [Source](./examples/solid))
+- [Angular](https://angular.dev) ([Demo](https://lofcz.github.io/edix/angular), [Source](./examples/angular))
+- [Preact](https://preactjs.com) ([Demo](https://lofcz.github.io/edix/preact), [Source](./examples/preact))
+- [Alpine](https://alpinejs.dev) ([Demo](https://lofcz.github.io/edix/alpine), [Source](./examples/alpine))
+- [Marko](https://markojs.com) ([Demo](https://lofcz.github.io/edix/marko), [Source](./examples/marko))
+- [Octane](https://octanejs.dev) ([Demo](https://lofcz.github.io/edix/octane), [Source](./examples/octane))
+- [Remix](https://remix.run) ([Demo](https://lofcz.github.io/edix/remix), [Source](./examples/remix))
+- [Qwik](https://qwik.dev) ([Demo](https://lofcz.github.io/edix/qwik), [Source](./examples/qwik))
 - Vanilla ([Demo](https://lofcz.github.io/edix/vanilla), [Source](./examples/vanilla))
+
 ...and more! Contribution welcome!
 
 ## Documentation

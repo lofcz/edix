@@ -6,7 +6,7 @@
 
 > **sliceText**\<`T`\>(`node`, `start?`, `end?`, `voidToString?`): `string`
 
-Defined in: [doc/node.ts:315](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/doc/node.ts#L315)
+Defined in: [doc/node.ts:310](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/doc/node.ts#L310)
 
 ## Type Parameters
 

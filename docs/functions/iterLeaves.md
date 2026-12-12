@@ -4,9 +4,9 @@
 
 # Function: iterLeaves()
 
-> **iterLeaves**\<`T`\>(`node`, `range`): `Generator`\<\[[`InferInlineNode`](../type-aliases/InferInlineNode.md)\<`T`\>, `number`, `Range`\], `void`, `void`\>
+> **iterLeaves**\<`T`\>(`node`, `range`): `Generator`\<\[`node`: [`InferInlineNode`](../type-aliases/InferInlineNode.md)\<`T`\>, `offset`: `number`, `range`: `Range`\], `void`, `void`\>
 
-Defined in: [doc/node.ts:295](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/doc/node.ts#L295)
+Defined in: [doc/node.ts:290](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/doc/node.ts#L290)
 
 ## Type Parameters
 
@@ -26,4 +26,4 @@ Defined in: [doc/node.ts:295](https://github.com/lofcz/edix/blob/17a55a1433563bc
 
 ## Returns
 
-`Generator`\<\[[`InferInlineNode`](../type-aliases/InferInlineNode.md)\<`T`\>, `number`, `Range`\], `void`, `void`\>
+`Generator`\<\[`node`: [`InferInlineNode`](../type-aliases/InferInlineNode.md)\<`T`\>, `offset`: `number`, `range`: `Range`\], `void`, `void`\>

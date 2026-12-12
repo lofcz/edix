@@ -6,7 +6,7 @@
 
 > **ToggleFormat**\<`T`\>(`editor`, `key`, `range?`): `void`
 
-Defined in: [commands.ts:148](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/commands.ts#L148)
+Defined in: [commands.ts:150](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/commands.ts#L150)
 
 Toggle formatting in the selection or specified range.
 
@@ -24,7 +24,7 @@ Toggle formatting in the selection or specified range.
 
 ### key
 
-`Extract`\<`ToggleableKey`\<`Omit`\<[`InferTextNode`](../type-aliases/InferTextNode.md)\<`T`\>, `"text"`\>\>, `string`\>
+`Extract`\<`ToggleableKey`\<[`InferTextNode`](../type-aliases/InferTextNode.md)\<`T`\>\>, `string`\>
 
 ### range?
 

@@ -1,5 +1,5 @@
-import { selectionToRange } from "../dom/index.js";
-import type { Editor } from "../editor.js";
+import { rangeToRect } from "../../dom/index.js";
+import type { Editor } from "../../editor.js";
 
 /**
  * A plugin to get the bounding rect of selection on selection change
@@ -18,12 +18,7 @@ export function selectionRectPlugin(
         scheduling = false;
         if (!mounted) return;
         onSelectionChange(() =>
-          selectionToRange(
-            element,
-            parser,
-            editor.doc,
-            editor.selection,
-          ).getBoundingClientRect(),
+          rangeToRect(element, parser, editor.doc, editor.selection),
         );
       });
     });

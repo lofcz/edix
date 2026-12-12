@@ -4,9 +4,9 @@
 
 # Type Alias: InferLeafBlockNode\<T\>
 
-> **InferLeafBlockNode**\<`T`\> = `T` *extends* `object` ? `N` *extends* `BlockNode` ? `InferLeafBlockNode`\<`N`\> : `T` : `never`
+> **InferLeafBlockNode**\<`T`\> = `T` *extends* `Parent` ? `LeafBlocks`\<[`InferBlockNode`](InferBlockNode.md)\<`T`\>\> : `never`
 
-Defined in: [doc/types-infer.ts:8](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/doc/types-infer.ts#L8)
+Defined in: [doc/types-infer.ts:28](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/doc/types-infer.ts#L28)
 
 ## Type Parameters
 

@@ -9,14 +9,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "octane": "^0.16.7",
+    "octane": "^0.30.0",
     "zod": "^4.6.7",
     "edix": "file:../.."
   },
   "devDependencies": {
-    "@tsrx/oxc": "^0.23.0",
-    "@tsrx/typescript-plugin": "^0.6.3",
+    "@tsrx/oxc": "^0.24.0",
+    "@tsrx/typescript-plugin": "^0.7.25",
     "typescript": "^6.0.0",
-    "vite": "^8.3.6"
+    "vite": "^8.4.1"
   }
 }

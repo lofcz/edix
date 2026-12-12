@@ -4,9 +4,9 @@
 
 # Function: getLeafBlockAt()
 
-> **getLeafBlockAt**\<`T`\>(`node`, `offset`): \[[`InferLeafBlockNode`](../type-aliases/InferLeafBlockNode.md)\<`T`\>, `number`, `Path`\]
+> **getLeafBlockAt**\<`T`\>(`node`, `offset`): \[`node`: [`InferLeafBlockNode`](../type-aliases/InferLeafBlockNode.md)\<`T`\>, `offset`: `number`, `path`: `Path`\]
 
-Defined in: [doc/node.ts:91](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/doc/node.ts#L91)
+Defined in: [doc/node.ts:86](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/doc/node.ts#L86)
 
 ## Type Parameters
 
@@ -26,4 +26,4 @@ Defined in: [doc/node.ts:91](https://github.com/lofcz/edix/blob/17a55a1433563bc0
 
 ## Returns
 
-\[[`InferLeafBlockNode`](../type-aliases/InferLeafBlockNode.md)\<`T`\>, `number`, `Path`\]
+\[`node`: [`InferLeafBlockNode`](../type-aliases/InferLeafBlockNode.md)\<`T`\>, `offset`: `number`, `path`: `Path`\]

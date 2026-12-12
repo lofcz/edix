@@ -8,29 +8,13 @@ export default {
     name: "@storybook/react-vite",
     options: {},
   },
-  staticDirs: [
-    // for kuromojin
-    {
-      from: "../node_modules/kuromoji/dict",
-      to: "/dict",
-    },
-  ],
   viteFinal: async (config) => {
     return mergeConfig(config, {
-      resolve: {
-        alias: {
-          // for kuromojin
-          path: "path-browserify",
-        },
-      },
       legacy: {
         // for textlint
         inconsistentCjsInterop: true,
       },
-      define: {
-        // For @textlint/kernel
-        "process.env.TIMING": false,
-      },
     });
   },
+  storySorts: [{ order: ["basics", ["structured", "plain"], "advanced"] }],
 };

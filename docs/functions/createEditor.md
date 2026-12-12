@@ -6,7 +6,7 @@
 
 > **createEditor**\<`T`, `S`\>(`__namedParameters`): [`Editor`](../interfaces/Editor.md)\<`T`\>
 
-Defined in: [editor.ts:304](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L304)
+Defined in: [editor.ts:306](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L306)
 
 A function to initialize [Editor](../interfaces/Editor.md).
 

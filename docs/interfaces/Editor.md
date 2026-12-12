@@ -4,7 +4,7 @@
 
 # Interface: Editor\<T\>
 
-Defined in: [editor.ts:227](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L227)
+Defined in: [editor.ts:229](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L229)
 
 The editor instance.
 
@@ -20,7 +20,7 @@ The editor instance.
 
 > **apply**(`op`): `this`
 
-Defined in: [editor.ts:251](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L251)
+Defined in: [editor.ts:253](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L253)
 
 Applies editing operations as a transaction, which is discarded if one of them is cancelled or throws, or the result is rejected by the schema.
 
@@ -44,7 +44,7 @@ Applies editing operations as a transaction, which is discarded if one of them i
 
 > **exec**\<`A`\>(`fn`, ...`args`): `this`
 
-Defined in: [editor.ts:257](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L257)
+Defined in: [editor.ts:259](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L259)
 
 Executes a function with editor bound as context.
 
@@ -76,7 +76,7 @@ arguments of the function
 
 > **exec**\<`A`, `V`\>(`fn`, ...`args`): `V`
 
-Defined in: [editor.ts:261](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L261)
+Defined in: [editor.ts:263](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L263)
 
 ##### Type Parameters
 
@@ -108,7 +108,7 @@ Defined in: [editor.ts:261](https://github.com/lofcz/edix/blob/17a55a1433563bc0e
 
 > **on**\<`K`\>(`key`, `callback`): () => `void`
 
-Defined in: [editor.ts:266](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L266)
+Defined in: [editor.ts:268](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L268)
 
 A function to subscribe editor events.
 
@@ -140,7 +140,7 @@ cleanup function
 
 > **hook**\<`K`\>(`key`, `callback`): () => `void`
 
-Defined in: [editor.ts:274](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L274)
+Defined in: [editor.ts:276](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L276)
 
 A function to register editor hooks.
 
@@ -172,7 +172,7 @@ cleanup function
 
 > **get**\<`V`\>(`key`): `V`
 
-Defined in: [editor.ts:281](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L281)
+Defined in: [editor.ts:283](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L283)
 
 Get a value from the context.
 
@@ -198,7 +198,7 @@ Get a value from the context.
 
 > **set**\<`V`\>(`key`, `value`): `this`
 
-Defined in: [editor.ts:285](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L285)
+Defined in: [editor.ts:287](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L287)
 
 Set a value for the context.
 
@@ -228,7 +228,7 @@ Set a value for the context.
 
 > **domUpdate**(`fn`): `this`
 
-Defined in: [editor.ts:298](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L298)
+Defined in: [editor.ts:300](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L300)
 
 Run a host-driven DOM paint. Mutations inside are accepted by the
 MutationObserver.
@@ -252,7 +252,7 @@ Safe to call when unmounted (runs `fn` only) or when the option is off.
 
 > `readonly` **doc**: `T`
 
-Defined in: [editor.ts:228](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L228)
+Defined in: [editor.ts:230](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L230)
 
 ***
 
@@ -260,7 +260,7 @@ Defined in: [editor.ts:228](https://github.com/lofcz/edix/blob/17a55a1433563bc0e
 
 > `readonly` **isEmpty**: `boolean`
 
-Defined in: [editor.ts:233](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L233)
+Defined in: [editor.ts:235](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L235)
 
 Whether the document is empty (no text content, no void nodes).
 Recomputed once per commit so reads stay O(1).
@@ -271,7 +271,7 @@ Recomputed once per commit so reads stay O(1).
 
 > **selection**: `Selection`
 
-Defined in: [editor.ts:234](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L234)
+Defined in: [editor.ts:236](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L236)
 
 ***
 
@@ -279,7 +279,7 @@ Defined in: [editor.ts:234](https://github.com/lofcz/edix/blob/17a55a1433563bc0e
 
 > **readonly**: `boolean`
 
-Defined in: [editor.ts:239](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L239)
+Defined in: [editor.ts:241](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L241)
 
 The getter/setter for the editor's read-only state.
 `true` to read-only. `false` to editable.
@@ -290,7 +290,7 @@ The getter/setter for the editor's read-only state.
 
 > **autoScroll**: `boolean`
 
-Defined in: [editor.ts:246](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L246)
+Defined in: [editor.ts:248](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L248)
 
 Enable/disable native-textarea-like auto-scroll: scroll the mounted
 element only when needed to keep the caret visible.
@@ -305,7 +305,7 @@ element only when needed to keep the caret visible.
 
 > **input**: (`element`) => () => `void`
 
-Defined in: [editor.ts:290](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L290)
+Defined in: [editor.ts:292](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L292)
 
 A function to make DOM editable.
 

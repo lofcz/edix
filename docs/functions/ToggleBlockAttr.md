@@ -6,7 +6,7 @@
 
 > **ToggleBlockAttr**\<`T`, `N`, `K`\>(`editor`, `key`, `onValue`, `offValue`, `range?`): `void`
 
-Defined in: [commands.ts:193](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/commands.ts#L193)
+Defined in: [commands.ts:195](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/commands.ts#L195)
 
 Toggle attr of block nodes in the selection or specified range.
 
@@ -18,7 +18,7 @@ Toggle attr of block nodes in the selection or specified range.
 
 ### N
 
-`N` *extends* `object` & `BlockNode` \| `object` & `BlockNode` \| `object` & `DocNode` \| `object` & `DocNode`
+`N` *extends* `BlockNode` \| `DocNode`
 
 ### K
 

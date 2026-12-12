@@ -1,6 +1,7 @@
 import { type TokenType, type Parser, TOKEN_BLOCK } from "./parser.js";
 import type {
   DocNode,
+  Range as JsRange,
   Selection as JsSelection,
   DomPosition,
   DomSelection,
@@ -9,7 +10,7 @@ import type {
 import { selectionToDomSelection } from "../doc/node.js";
 import { isCollapsed } from "../doc/position.js";
 import { min } from "../utils.js";
-import { isElementNode } from "./utils.js";
+import { isElementNode, isTextNode } from "./utils.js";
 
 export {
   createParser,
@@ -58,15 +59,14 @@ export const getSelectionRangeInEditor = (
   }
 };
 
-export const selectionToRange = (
+const findDomRange = (
   root: Element,
   parse: Parser,
   doc: DocNode,
   sel: JsSelection,
-): Range => {
+): [start: DomPoint, end: DomPoint] => {
   const [anchor, focus] = selectionToDomSelection(doc, sel);
 
-  const document = getCurrentDocument(root);
   const collapsed = isCollapsed(sel);
   const backward = sel[0] - sel[1] > 0;
   const start = backward ? focus : anchor;
@@ -74,11 +74,15 @@ export const selectionToRange = (
 
   const domStart = findPosition(root, parse, start);
   const domEnd = collapsed ? domStart : findPosition(root, parse, end);
+  return [domStart, domEnd];
+};
 
-  const range = document.createRange();
-
-  const [startNode, startOffset] = domStart;
-  const [endNode, endOffset] = domEnd;
+const toDomRange = (
+  root: Element,
+  [startNode, startOffset]: DomPoint,
+  [endNode, endOffset]: DomPoint,
+): Range => {
+  const range = getCurrentDocument(root).createRange();
 
   // embed or br
   if (isElementNode(startNode) && root !== startNode) {
@@ -117,7 +121,7 @@ export const setSelectionToDOM = (
   const selection = getDOMSelection(root);
 
   if (force || getSelectionRangeInEditor(selection, root)) {
-    const range = selectionToRange(root, parse, doc, sel);
+    const range = toDomRange(root, ...findDomRange(root, parse, doc, sel));
     const backward = sel[0] - sel[1] > 0;
 
     selection.removeAllRanges();
@@ -344,4 +348,31 @@ export const getPointedCaretPosition = (
       );
     }
   }
+};
+
+/**
+ * @internal
+ */
+export const rangeToRect = (
+  root: Element,
+  parse: Parser,
+  doc: DocNode,
+  range: JsRange | JsSelection,
+): DOMRect => {
+  const points = findDomRange(root, parse, doc, range);
+  const [node] = points[0];
+  // A collapsed range around a `<br>` reports an empty rect at (0, 0), so the token is measured, such as the <br>, a void or the root without tokens
+  if (isCollapsed(range) && isElementNode(node)) {
+    return node.getBoundingClientRect();
+  }
+  const rect = toDomRange(root, ...points).getBoundingClientRect();
+  // A caret itself is flat on one axis only, on y in a vertical writing mode. WebKit reports an empty rect for a caret in a vertical writing mode, and Firefox at the end of a line in one, so the character next to it is measured instead, which a text token always has.
+  if (!rect.width && !rect.height && isTextNode(node)) {
+    const offset = min(points[0][1], node.length - 1);
+    const char = getCurrentDocument(root).createRange();
+    char.setStart(node, offset);
+    char.setEnd(node, offset + 1);
+    return char.getBoundingClientRect();
+  }
+  return rect;
 };

@@ -4,9 +4,9 @@
 
 # Function: BlocksInRange()
 
-> **BlocksInRange**\<`T`\>(`editor`, `range?`): `Generator`\<\[[`InferLeafBlockNode`](../type-aliases/InferLeafBlockNode.md)\<`T`\>, `number`, `Range`\], `void`, `void`\>
+> **BlocksInRange**\<`T`\>(`editor`, `range?`): `Generator`\<\[`node`: [`InferLeafBlockNode`](../type-aliases/InferLeafBlockNode.md)\<`T`\>, `offset`: `number`, `range`: `Range`\], `void`, `void`\>
 
-Defined in: [queries.ts:37](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/queries.ts#L37)
+Defined in: [queries.ts:37](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/queries.ts#L37)
 
 Get leaf block nodes that intersect with the selection or specified range, with their offsets. An empty block is included wherever the range reaches it.
 
@@ -28,4 +28,4 @@ Get leaf block nodes that intersect with the selection or specified range, with 
 
 ## Returns
 
-`Generator`\<\[[`InferLeafBlockNode`](../type-aliases/InferLeafBlockNode.md)\<`T`\>, `number`, `Range`\], `void`, `void`\>
+`Generator`\<\[`node`: [`InferLeafBlockNode`](../type-aliases/InferLeafBlockNode.md)\<`T`\>, `offset`: `number`, `range`: `Range`\], `void`, `void`\>

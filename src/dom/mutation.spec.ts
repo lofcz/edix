@@ -90,3 +90,72 @@ it("reverts characterData mutations when enabled", async () => {
 
   observer._dispose();
 });
+
+// A translator or an extension replaces several siblings in one call, which is delivered as one record with all of them in removedNodes
+it("restores several removed nodes in their original order when enabled", async () => {
+  const host = document.createElement("div");
+  const lines = ["one", "two", "three"].map((text) => {
+    const line = document.createElement("div");
+    line.textContent = text;
+    return host.appendChild(line);
+  });
+  document.body.appendChild(host);
+
+  const onIgnored = vi.fn();
+  const observer = createMutationObserver(host, onIgnored, true);
+
+  const font = document.createElement("font");
+  font.textContent = "jedna dva tři";
+  host.replaceChildren(font);
+
+  await nextMo();
+  expect(onIgnored).toHaveBeenCalled();
+  expect([...host.childNodes]).toEqual(lines);
+
+  observer._dispose();
+});
+
+it("restores nodes removed from the middle before their next sibling", async () => {
+  const host = document.createElement("div");
+  const lines = ["one", "two", "three", "four"].map((text) => {
+    const line = document.createElement("div");
+    line.textContent = text;
+    return host.appendChild(line);
+  });
+  document.body.appendChild(host);
+
+  const observer = createMutationObserver(host, () => {}, true);
+
+  const range = document.createRange();
+  range.setStartBefore(lines[1]!);
+  range.setEndAfter(lines[2]!);
+  range.deleteContents();
+
+  await nextMo();
+  expect([...host.childNodes]).toEqual(lines);
+
+  observer._dispose();
+});
+
+it("reverts recorded mutations with several removed nodes in order", () => {
+  const host = document.createElement("div");
+  const lines = ["one", "two", "three"].map((text) => {
+    const line = document.createElement("div");
+    line.textContent = text;
+    return host.appendChild(line);
+  });
+  document.body.appendChild(host);
+
+  const observer = createMutationObserver(host, () => {});
+
+  // As an IME does during composition
+  observer._record(true);
+  host.replaceChildren(document.createTextNode("onetwothree"));
+  const records = observer._flush();
+  observer._record(false);
+  observer._revert(records);
+
+  expect([...host.childNodes]).toEqual(lines);
+
+  observer._dispose();
+});

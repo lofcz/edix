@@ -4,9 +4,9 @@
 
 # Function: getChildAt()
 
-> **getChildAt**\<`T`\>(`__namedParameters`, `offset`, `isBackwardAffinity?`): \[`T`\[`"children"`\]\[`number`\], `number`, `number`\] \| `null`
+> **getChildAt**\<`T`\>(`__namedParameters`, `offset`, `isBackwardAffinity?`): \[`node`: `T`\[`"children"`\]\[`number`\], `offset`: `number`, `index`: `number`\] \| `null`
 
-Defined in: [doc/node.ts:65](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/doc/node.ts#L65)
+Defined in: [doc/node.ts:62](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/doc/node.ts#L62)
 
 ## Type Parameters
 
@@ -30,4 +30,4 @@ Defined in: [doc/node.ts:65](https://github.com/lofcz/edix/blob/17a55a1433563bc0
 
 ## Returns
 
-\[`T`\[`"children"`\]\[`number`\], `number`, `number`\] \| `null`
+\[`node`: `T`\[`"children"`\]\[`number`\], `offset`: `number`, `index`: `number`\] \| `null`

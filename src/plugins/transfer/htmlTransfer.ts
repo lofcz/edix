@@ -1,3 +1,4 @@
+/// <reference types="trusted-types" />
 import type { Editor } from "../../editor.js";
 
 import {
@@ -27,6 +28,9 @@ type HtmlSerializers<T extends DocNode> = Partial<{
   text: (t: string) => Extract<InferInlineNode<T>, TextNode>;
 };
 
+// Policy names are registered per window
+let policy: { createHTML: (html: string) => string | TrustedHTML } | undefined;
+
 /**
  * @internal
  */
@@ -34,7 +38,7 @@ export const htmlPaste = <T extends DocNode>(
   html: string,
   parse: Parser,
   serializers: HtmlSerializers<T>,
-): Fragment => {
+): Fragment | null => {
   const serializeText = serializers["text"];
   const serializeVoid = (n: Element) => {
     const s = serializers[n.tagName.toLowerCase() as keyof typeof serializers];
@@ -48,14 +52,35 @@ export const htmlPaste = <T extends DocNode>(
     return;
   };
 
-  let dom: Node = new DOMParser().parseFromString(html, "text/html").body;
+  if (!policy) {
+    const rules = { createHTML: (html: string) => html };
+    policy = rules;
+    try {
+      const trustedTypes = window.trustedTypes;
+      if (trustedTypes) {
+        policy = trustedTypes.createPolicy("editate", rules);
+      }
+    } catch {
+      // The name is not allowed or taken. Strings are still accepted unless Trusted Types are enforced without a default policy
+    }
+  }
+  let doc: Document;
+  try {
+    doc = new DOMParser().parseFromString(
+      policy.createHTML(html) as string,
+      "text/html",
+    );
+  } catch {
+    return null;
+  }
+  let dom: Node = doc.body;
   let isWindowsCopy = false;
   // https://github.com/w3c/clipboard-apis/issues/193
   for (const n of [...dom.childNodes]) {
     if (isCommentNode(n)) {
       if (n.data === "StartFragment") {
         isWindowsCopy = true;
-        dom = new DocumentFragment();
+        dom = doc.createDocumentFragment();
       } else if (n.data === "EndFragment") {
         isWindowsCopy = false;
       }
@@ -124,6 +149,9 @@ export const htmlPaste = <T extends DocNode>(
 
 /**
  * A plugin to handle copying / pasting HTML
+ *
+ * Under [Trusted Types](https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API), pasted HTML is parsed through a policy named `editate`. Allow the name in the `trusted-types` directive, with `'allow-duplicates'` if multiple copies of this library are loaded in a page.
+ * Otherwise HTML may not be parsed, and the data is left to the paste hooks registered after this plugin.
  */
 export function htmlTransferPlugin<T extends DocNode>(
   editor: Editor<T>,
@@ -131,8 +159,17 @@ export function htmlTransferPlugin<T extends DocNode>(
     serializers: HtmlSerializers<T>;
   },
 ) {
+  let mounted: [element: HTMLElement, parser: Parser] | undefined;
+
   editor.hook("mount", (element, parser) => {
-    const cleanupCopy = editor.hook("copy", (dataTransfer) => {
+    mounted = [element, parser];
+    return () => {
+      mounted = undefined;
+    };
+  });
+  editor.hook("copy", (dataTransfer) => {
+    if (mounted) {
+      const element = mounted[0];
       const wrapper = document.createElement("div");
       wrapper.appendChild(
         // DOM range must exist here
@@ -142,17 +179,13 @@ export function htmlTransferPlugin<T extends DocNode>(
         )!.cloneContents(),
       );
       dataTransfer.setData("text/html", wrapper.innerHTML);
-    });
-    const cleanupPaste = editor.hook("paste", (dataTransfer) => {
-      const html = dataTransfer.getData("text/html");
-      if (html) {
-        return htmlPaste(html, parser, options.serializers);
-      }
-      return null;
-    });
-    return () => {
-      cleanupCopy();
-      cleanupPaste();
-    };
+    }
+  });
+  editor.hook("paste", (dataTransfer) => {
+    const html = dataTransfer.getData("text/html");
+    if (mounted && html) {
+      return htmlPaste(html, mounted[1], options.serializers);
+    }
+    return null;
   });
 }

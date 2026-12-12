@@ -4,7 +4,7 @@
 
 # Interface: PlainEditorOptions
 
-Defined in: [presets/plain.ts:21](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/presets/plain.ts#L21)
+Defined in: [presets/plain.ts:21](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/presets/plain.ts#L21)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [presets/plain.ts:21](https://github.com/lofcz/edix/blob/17a55a14335
 
 > **text**: `string`
 
-Defined in: [presets/plain.ts:28](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/presets/plain.ts#L28)
+Defined in: [presets/plain.ts:28](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/presets/plain.ts#L28)
 
 Initial document text.
 
@@ -26,7 +26,7 @@ Initial document text.
 
 > `optional` **singleline?**: `boolean`
 
-Defined in: [presets/plain.ts:32](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/presets/plain.ts#L32)
+Defined in: [presets/plain.ts:32](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/presets/plain.ts#L32)
 
 TODO
 
@@ -36,7 +36,7 @@ TODO
 
 > **onChange**: (`text`, `dirtyRange`) => `void`
 
-Defined in: [presets/plain.ts:36](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/presets/plain.ts#L36)
+Defined in: [presets/plain.ts:36](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/presets/plain.ts#L36)
 
 Callback invoked when document changes.
 
@@ -60,7 +60,7 @@ Callback invoked when document changes.
 
 > `optional` **readonly?**: `boolean`
 
-Defined in: [editor.ts:124](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L124)
+Defined in: [editor.ts:126](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L126)
 
 The state editable or not.
 
@@ -74,7 +74,7 @@ The state editable or not.
 
 > `optional` **isBlock?**: (`node`) => `boolean`
 
-Defined in: [editor.ts:128](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L128)
+Defined in: [editor.ts:130](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L130)
 
 TODO
 
@@ -98,7 +98,7 @@ TODO
 
 > `optional` **autoScroll?**: `boolean`
 
-Defined in: [editor.ts:146](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L146)
+Defined in: [editor.ts:148](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L148)
 
 Keep the caret visible inside the mounted element after document
 changes, behaving like a native `<textarea>`:
@@ -130,7 +130,7 @@ false
 
 > `optional` **revertForeignMutations?**: `boolean`
 
-Defined in: [editor.ts:163](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L163)
+Defined in: [editor.ts:165](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L165)
 
 Revert DOM mutations that are not from IME composition and not inside
 [Editor.domUpdate](Editor.md#domupdate).
@@ -161,7 +161,7 @@ false
 
 > `optional` **onWarn?**: (`message`) => `void`
 
-Defined in: [editor.ts:169](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L169)
+Defined in: [editor.ts:171](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L171)
 
 Callback invoked when errors happen.
 
@@ -191,7 +191,7 @@ console.warn
 
 > `optional` **onError?**: (`message`) => `never`
 
-Defined in: [editor.ts:175](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L175)
+Defined in: [editor.ts:177](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L177)
 
 Callback invoked when errors happen.
 

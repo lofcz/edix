@@ -6,7 +6,7 @@
 
 > **Format**\<`T`, `N`, `K`\>(`editor`, `key`, `value`, `range?`): `void`
 
-Defined in: [commands.ts:130](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/commands.ts#L130)
+Defined in: [commands.ts:132](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/commands.ts#L132)
 
 Format content in the selection or specified range.
 
@@ -18,11 +18,11 @@ Format content in the selection or specified range.
 
 ### N
 
-`N` *extends* `Omit`\<[`InferTextNode`](../type-aliases/InferTextNode.md)\<`T`\>, `"text"`\>
+`N` *extends* `TextNode`
 
 ### K
 
-`K` *extends* `string`
+`K` *extends* `"text"`
 
 ## Parameters
 
@@ -36,7 +36,7 @@ Format content in the selection or specified range.
 
 ### value
 
-`N`\[`K`\]
+`ExtractAttrValue`\<`N`, `K`\>
 
 ### range?
 

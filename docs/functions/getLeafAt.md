@@ -4,9 +4,9 @@
 
 # Function: getLeafAt()
 
-> **getLeafAt**\<`T`\>(`node`, `offset`, `isBackwardAffinity?`): \[[`InferInlineNode`](../type-aliases/InferInlineNode.md)\<`T`\>, `number`, `Path`\] \| `null`
+> **getLeafAt**\<`T`\>(`node`, `offset`, `isBackwardAffinity?`): \[`node`: [`InferInlineNode`](../type-aliases/InferInlineNode.md)\<`T`\>, `offset`: `number`, `path`: `Path`\] \| `null`
 
-Defined in: [doc/node.ts:105](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/doc/node.ts#L105)
+Defined in: [doc/node.ts:100](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/doc/node.ts#L100)
 
 ## Type Parameters
 
@@ -30,4 +30,4 @@ Defined in: [doc/node.ts:105](https://github.com/lofcz/edix/blob/17a55a1433563bc
 
 ## Returns
 
-\[[`InferInlineNode`](../type-aliases/InferInlineNode.md)\<`T`\>, `number`, `Path`\] \| `null`
+\[`node`: [`InferInlineNode`](../type-aliases/InferInlineNode.md)\<`T`\>, `offset`: `number`, `path`: `Path`\] \| `null`

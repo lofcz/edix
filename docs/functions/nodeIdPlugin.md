@@ -6,7 +6,7 @@
 
 > **nodeIdPlugin**\<`T`\>(`editor`): `void`
 
-Defined in: [plugins/nodeId.ts:23](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/plugins/nodeId.ts#L23)
+Defined in: [plugins/nodeId.ts:23](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/plugins/nodeId.ts#L23)
 
 A plugin to give immutable document nodes stable identifiers suitable for renderer keys.
 

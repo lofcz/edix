@@ -4,9 +4,9 @@
 
 # Function: iterLeafBlocks()
 
-> **iterLeafBlocks**\<`T`\>(`node`, `range`): `Generator`\<\[[`InferLeafBlockNode`](../type-aliases/InferLeafBlockNode.md)\<`T`\>, `number`, `Range`\], `void`, `void`\>
+> **iterLeafBlocks**\<`T`\>(`node`, `range`): `Generator`\<\[`node`: [`InferLeafBlockNode`](../type-aliases/InferLeafBlockNode.md)\<`T`\>, `offset`: `number`, `range`: `Range`\], `void`, `void`\>
 
-Defined in: [doc/node.ts:275](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/doc/node.ts#L275)
+Defined in: [doc/node.ts:270](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/doc/node.ts#L270)
 
 ## Type Parameters
 
@@ -26,4 +26,4 @@ Defined in: [doc/node.ts:275](https://github.com/lofcz/edix/blob/17a55a1433563bc
 
 ## Returns
 
-`Generator`\<\[[`InferLeafBlockNode`](../type-aliases/InferLeafBlockNode.md)\<`T`\>, `number`, `Range`\], `void`, `void`\>
+`Generator`\<\[`node`: [`InferLeafBlockNode`](../type-aliases/InferLeafBlockNode.md)\<`T`\>, `offset`: `number`, `range`: `Range`\], `void`, `void`\>

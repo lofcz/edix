@@ -4,7 +4,7 @@
 
 # Interface: EditorOptions\<T, S\>
 
-Defined in: [editor.ts:109](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L109)
+Defined in: [editor.ts:111](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L111)
 
 Options of [createEditor](../functions/createEditor.md).
 
@@ -24,7 +24,7 @@ Options of [createEditor](../functions/createEditor.md).
 
 > `optional` **schema?**: `S`
 
-Defined in: [editor.ts:116](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L116)
+Defined in: [editor.ts:118](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L118)
 
 Optional [Standard Schema](https://github.com/standard-schema/standard-schema) to validate unsafe edits.
 
@@ -34,7 +34,7 @@ Optional [Standard Schema](https://github.com/standard-schema/standard-schema) t
 
 > **doc**: `T`
 
-Defined in: [editor.ts:120](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L120)
+Defined in: [editor.ts:122](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L122)
 
 Initial document.
 
@@ -44,7 +44,7 @@ Initial document.
 
 > `optional` **readonly?**: `boolean`
 
-Defined in: [editor.ts:124](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L124)
+Defined in: [editor.ts:126](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L126)
 
 The state editable or not.
 
@@ -54,7 +54,7 @@ The state editable or not.
 
 > `optional` **isBlock?**: (`node`) => `boolean`
 
-Defined in: [editor.ts:128](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L128)
+Defined in: [editor.ts:130](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L130)
 
 TODO
 
@@ -74,7 +74,7 @@ TODO
 
 > `optional` **autoScroll?**: `boolean`
 
-Defined in: [editor.ts:146](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L146)
+Defined in: [editor.ts:148](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L148)
 
 Keep the caret visible inside the mounted element after document
 changes, behaving like a native `<textarea>`:
@@ -102,7 +102,7 @@ false
 
 > `optional` **revertForeignMutations?**: `boolean`
 
-Defined in: [editor.ts:163](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L163)
+Defined in: [editor.ts:165](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L165)
 
 Revert DOM mutations that are not from IME composition and not inside
 [Editor.domUpdate](Editor.md#domupdate).
@@ -129,7 +129,7 @@ false
 
 > `optional` **onWarn?**: (`message`) => `void`
 
-Defined in: [editor.ts:169](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L169)
+Defined in: [editor.ts:171](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L171)
 
 Callback invoked when errors happen.
 
@@ -155,7 +155,7 @@ console.warn
 
 > `optional` **onError?**: (`message`) => `never`
 
-Defined in: [editor.ts:175](https://github.com/lofcz/edix/blob/17a55a1433563bc0e7b6874892023dd16960c761/src/editor.ts#L175)
+Defined in: [editor.ts:177](https://github.com/lofcz/edix/blob/3352e302ac71df65881e2238152dfd96080b4c27/src/editor.ts#L177)
 
 Callback invoked when errors happen.
 
